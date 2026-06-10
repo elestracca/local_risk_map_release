@@ -1,0 +1,9 @@
+<library path="risk_layer">
+  <class name="risk_layer::RiskLayer"
+         type="risk_layer::RiskLayer"
+         base_class_type="nav2_costmap_2d::Layer">
+    <description>
+      Un layer che si sottoscrive a una mappa di rischio esterna.
+    </description>
+  </class>
+</library>

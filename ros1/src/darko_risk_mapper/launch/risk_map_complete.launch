@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<launch>
+
+  <arg name="prefix" default="darko"/>
+
+  <arg name="pkg_name" default="darko_risk_mapper" />
+
+
+  <include file="$(find darko_risk_mapper)/launch/darko_merge_laser.launch">
+    <arg name="prefix" value="$(arg prefix)"/>
+  </include>
+
+  <include file="$(find obstacle_detector)/launch/detection_tracking.launch" />
+
+  <include file="$(find darko_risk_mapper)/launch/darko_risk_map.launch">
+    <arg name="prefix" value="$(arg prefix)"/>
+  </include>
+
+  <include file="$(find darko_risk_planner)/launch/risk_planner.launch">
+    <arg name="prefix" value="$(arg prefix)"/>
+  </include>
+
+  <node pkg="darko_risk_mapper" type="teleport_in_goal.py" name="gazebo_amcl_relay" output="screen" />
+
+  <node pkg="darko_risk_mapper" type="bumper_converter.py" name="bumper_converter" output="screen" />
+
+  <!-- <node pkg="tf2_ros" type="static_transform_publisher" name="world_to_map_broadcaster" 
+      args="0 0 0 0 0 0 1 world darko/map" /> -->
+
+</launch>

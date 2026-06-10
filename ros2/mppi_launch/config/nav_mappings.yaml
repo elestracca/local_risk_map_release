@@ -1,0 +1,10 @@
+# Questo file mappa manualmente l'azione Nav2 (con namespace) a Nav1
+
+# 1. Mappatura dell'Azione (ROS 2 -> ROS 1 e ritorno)
+#    Dice al bridge di mappare l'azione Nav2 al server /darko/move_base di ROS 1
+- ros1_action_name: "/darko/move_base"
+  ros1_action_type: "move_base_msgs/MoveBase"
+  ros2_action_name: "/navigate_to_pose"
+  ros2_action_type: "nav2_msgs/action/NavigateToPose"
+
+

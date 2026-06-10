@@ -1,0 +1,20 @@
+<launch>
+    <arg name="prefix" default="darko"/>
+
+    <arg name="id_robot" default="/$(arg prefix)"/>
+    <arg name="res" default="0.05"/>
+    <arg name="ext_map" default="3.5"/>
+    <arg name="coll_map_topic" default="/darko/local_weighted_map"/>
+    <arg name="loc_map_topic" default="$(arg id_robot)/localization_risk_map"/>
+    <arg name="pose_topic" default="'/darko/amcl_pose'"/>
+    <arg name="odom_topic" default="/darko/robotnik_base_control/odom"/>
+    
+ <node name="replanning_server" pkg="darko_risk_planner" type="risk_anytime_new.py" output="screen">
+    <param name="res" value="$(arg res)"/>
+    <param name="ext_map" value="$(arg ext_map)"/>
+    <param name="coll_map_topic" value="$(arg coll_map_topic)"/>
+    <param name="loc_map_topic" value="$(arg loc_map_topic)"/>
+    <param name="odom_topic" value="$(arg odom_topic)"/>
+    <param name="pose_topic" value="$(arg pose_topic)"/>
+ </node> 
+</launch>

@@ -1,0 +1,18 @@
+<launch>
+
+
+<arg name="fixed_frame" default="robot_map"/>
+<arg name="odom_topic" default="/robot/robotnik_base_control/odom" />
+<arg name="obstacles_topic_" default="/robot/objects_tracked" />
+<arg name="destination_topic_" default="/robot/collision_prior_list" />
+
+<node pkg="darko_risk_mapper" type="darko_collision_priority" name="collision_priority" output="screen">
+    <param name="fixed_frame" value="$(arg fixed_frame)"/>
+    <param name="odom_topic" value="$(arg odom_topic)"/>
+    <param name="obstacles_topic_" value="$(arg obstacles_topic_)"/>
+    <param name="destination_topic_" value="$(arg destination_topic_)"/>
+</node>
+
+</launch>
+
+

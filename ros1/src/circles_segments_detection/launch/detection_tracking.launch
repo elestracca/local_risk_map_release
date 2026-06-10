@@ -1,0 +1,41 @@
+<launch>
+  
+
+
+  <node name="obstacle_extractor" pkg="obstacle_detector" type="obstacle_extractor_node" output="screen">
+
+    <param name="frame_id" value="darko/odom" />
+    <param name="static_map_topic" value="/darko/move_base/global_costmap/costmap" />
+    <param name="use_scan" value="true" /> 
+    <param name="max_circle_radius" value="0.6" />
+    <param name="circles_from_visibles" value="false" />
+    <param name="discard_converted_segments" value="true" />
+    <param name="radius_enlargement" value="0.0" />
+    <param name="max_circle_gap" value="0.6" />
+    <param name="min_x_range" value="-5.0" />
+    <param name="max_x_range" value="5.0" />
+    <param name="min_y_range" value="-5.0" />
+    <param name="max_y_range" value="5.0" />
+    <param name="max_group_distance" value="0.2" />
+    <param name="distance_proportion" value="0.006" />
+    <param name="max_split_distance" value="0.08" />
+    <param name="static_occupied_thresh" value="20" />
+    <param name="max_circle_fit_rmse" value="0.08" />
+
+  </node>
+
+   <node name="obstacle_tracker" pkg="obstacle_detector" type="obstacle_tracker_node" output="screen">
+    <param name="frame_id" value="darko/odom" />
+    <param name="loop_rate" value="12.5" />
+    <param name="tracking_duration" value="1.0" />
+    <param name="mahalanobis_threshold" value="4.0" />
+    <param name="max_circle_fit_rmse" value="0.04" />
+    <param name="distance_proportion" value="0.006" />
+    <param name="process_variance" value="0.01" />
+    <param name="std_correspondence_dev" value="1.0" />
+
+  </node>
+
+
+
+</launch>

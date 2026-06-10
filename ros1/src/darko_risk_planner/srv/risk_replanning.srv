@@ -1,0 +1,7 @@
+# The start pose for the plan
+
+nav_msgs/Path path
+---
+nav_msgs/Path new_path
+bool success
+float64 velocity

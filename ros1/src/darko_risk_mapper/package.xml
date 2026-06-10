@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>darko_risk_mapper</name>
+  <version>0.0.0</version>
+  <description>The darko_risk_mapper package</description>
+
+  <maintainer email="info@darko-project.eu">DARKO project consortium</maintainer>
+  <author email="elena.stracca@phd.unipi.it">Elisa Stefanini</author>
+  <author email="elisa.stefanini@phd.unipi.it">Elisa Stefanini</author>
+  <author email="olga.napolitano@phd.unipi.it">Olga Napolitano</author>
+
+  <license>BSD</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <depend>nav_msgs</depend>
+  <depend>roscpp</depend>
+  <depend>rospy</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>pcl_conversions</depend>
+  <depend>pcl_ros</depend>
+  <depend>laser_geometry</depend>
+  <depend>obstacle_detector</depend>
+
+</package>

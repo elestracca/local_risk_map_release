@@ -1,0 +1,16 @@
+<launch>
+    <node pkg="darko_risk_mapper" type="risk_area_map.py" name="risk_area_map_node" output="screen" /> 
+
+    <node pkg="darko_risk_planner" type="risk_anytime_new.py" name="risk_planner_node" output="screen" />
+
+    <node pkg="active_sensing_planner" type="amcl_pose_republisher.py" name="pose_repub_node" output="screen" />
+
+    <include file="$(find darko_risk_mapper)/launch/darko_risk_map.launch" />
+    <!-- <include file="$(find darko_detection_and_tracking)/launch/darko_detection_tracking.launch" /> -->
+
+    <include file="$(find obstacle_detector)/launch/detection_tracking.launch" />
+
+    <node pkg="active_sensing_planner" type="detection_republisher.py" name="det_repub_node" output="screen" />
+
+</launch>
+

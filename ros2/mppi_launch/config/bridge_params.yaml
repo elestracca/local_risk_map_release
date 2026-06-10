@@ -1,0 +1,42 @@
+topics:
+  # --- TF e MAPPE (ROS1 -> ROS2) ---
+  - { topic: "/clock", type: "rosgraph_msgs/msg/Clock", direction: 1 }
+  - { topic: "/tf", type: "tf2_msgs/msg/TFMessage", direction: 1 }
+  - { topic: "/tf_static", type: "tf2_msgs/msg/TFMessage", direction: 1 }
+  - { topic: "/darko/map", type: "nav_msgs/msg/OccupancyGrid", direction: 1 }
+
+  # --- LOCALIZZAZIONE e ODOMETRIA (ROS1 -> ROS2) ---
+  - { topic: "/darko/robotnik_base_control/odom", type: "nav_msgs/msg/Odometry", direction: 1 }
+  - { topic: "/darko/amcl_pose", type: "geometry_msgs/msg/PoseWithCovarianceStamped", direction: 1 }
+
+  # --- SENSORI (ROS1 -> ROS2) ---
+  - { topic: "/merged_laser/scan", type: "sensor_msgs/msg/LaserScan", direction: 1 }
+  # - { topic: "/risk_eval_node/v_max", type: "std_msgs/msg/Float32", direction: 1 }
+
+  # --- CONTROLLO (ROS2 -> ROS1) ---
+  - { topic: "/nominal_cmd_vel", type: "geometry_msgs/msg/Twist", direction: 2 }
+  # collisions
+  # - { topic: "/darko/bumper_states", type: "gazebo_msgs/msg/ContactsState", direction: 1 }
+
+  - { topic: "/local_costmap/costmap", type: "nav_msgs/msg/OccupancyGrid", direction: 2 }
+  - { topic: "/transformed_global_plan", type: "nav_msgs/msg/Path", direction: 2 }
+  - { topic: "/trajectories", type: "visualization_msgs/msg/MarkerArray", direction: 2 }
+
+  # --- LOGICA DI PLANNING IBRIDA (Adapter Node) ---
+  - { topic: "/darko/move_base_simple/goal", type: "geometry_msgs/msg/PoseStamped", direction: 2 }
+  # - { topic: "/darko/move_base/GlobalPlanner/plan", type: "nav_msgs/msg/Path", direction: 1 }
+  - { topic: "/robot/risk_path", type: "nav_msgs/msg/Path", direction: 1 }
+  - { topic: "/darko/collision_flag", type: "std_msgs/msg/Bool", direction: 1 }
+  - { topic: "/darko/area_flag", type: "std_msgs/msg/Bool", direction: 1 }
+  - { topic: "/darko/relative_impact_speed_total", type: "std_msgs/msg/Float32", direction: 1 }
+  - { topic: "/darko/area_time_info", type: "std_msgs/msg/String", direction: 1 }
+
+  # --- IL TUO RISK LAYER (ROS1 -> ROS2) ---
+  - { topic: "/darko/safe_vel", type: "std_msgs/msg/Float32", direction: 1 }
+  - { topic: "/darko/w_max", type: "std_msgs/msg/Float32", direction: 1 }
+  - { topic: "/darko/local_weighted_map", type: "nav_msgs/msg/OccupancyGrid", direction: 1 }
+  - { topic: "/darko/speedfilter", type: "std_msgs/msg/Float32MultiArray", direction: 1 }
+  - { topic: "/darko/teleport_cmd", type: "geometry_msgs/msg/PoseStamped", direction: 2 }
+  - { topic: "/darko/move_base/GlobalPlanner/plan", type: "nav_msgs/msg/Path", direction: 1 }
+  - { topic: "/darko/odom_noiser/reset", type: "std_msgs/msg/Bool", direction: 2 }
+  - { topic: "/darko/mppi_reset_ctrl", type: "std_msgs/msg/Bool", direction: 1 }

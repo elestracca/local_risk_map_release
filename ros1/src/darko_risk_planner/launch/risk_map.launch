@@ -1,0 +1,15 @@
+<launch>
+
+    <!-- Load the map file -->
+    <arg name="map_file" default="/home/elena/darko_gazebo_sim/darko/darko_gazebo_sim/maps/elena/mymap_risk.yaml"/>
+    <param name="map_server_yaml" command="$(find map_server)/map_server $(arg map_file)" />
+
+    <!-- Static Transform Publisher for map frame -->
+    <node pkg="tf2_ros" type="static_transform_publisher" name="map_to_fixed_frame354" args="4.5 6.3 0 3.14 0 0 /map /darko/map" />
+
+    <!-- Publish the map -->
+    <node name="map_server" pkg="map_server" type="map_server"  args="$(arg map_file)" />
+
+
+
+</launch>
